@@ -1,0 +1,5 @@
+ICU Lookin Barber Studio BSMS v0.25.4
+
+- Supabase booking backend corrected to interpret local booking timestamps in America/Chicago (Houston) time when no timezone offset is supplied.
+- Client-facing footer wording updated from local-browser prototype language to: "Secure shared data powered by Supabase."
+- Includes full application assets, Supabase frontend scripts, icons, launchers, reports, and desktop shortcuts from the validated v0.25.3 package.
