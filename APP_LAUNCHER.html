@@ -1,1 +1,14 @@
-<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=index.html"><title>ICU Lookin Test Hub</title></head><body><p>Opening ICU Lookin Test Hub…</p><a href="index.html">Continue</a></body></html>
+<!doctype html><html><head><script>
+(function(){
+  const hashParams=new URLSearchParams(location.hash.replace(/^#/,""));
+  const queryParams=new URLSearchParams(location.search);
+  const recoveryIntent=
+    hashParams.get("type")==="recovery" ||
+    queryParams.get("type")==="recovery" ||
+    queryParams.has("code") ||
+    (hashParams.has("access_token") && hashParams.has("refresh_token"));
+  if(recoveryIntent && !/PASSWORD_RESET\.html$/i.test(location.pathname)){
+    location.replace("PASSWORD_RESET.html"+location.search+location.hash);
+  }
+})();
+</script><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=index.html"><title>ICU Lookin Test Hub</title></head><body><p>Opening ICU Lookin Test Hub…</p><a href="index.html">Continue</a></body></html>

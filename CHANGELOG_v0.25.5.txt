@@ -1,0 +1,7 @@
+ICU Lookin BSMS v0.25.5
+- Added a dedicated Supabase password recovery page.
+- Recovery links are detected before normal app routing and redirected to PASSWORD_RESET.html.
+- Supports Supabase recovery URLs using recovery fragments or PKCE code query parameters.
+- Requires a recovery URL before allowing a password reset.
+- After a successful reset, the user is signed out and returned to the correct Owner/Barber launcher.
+- Preserves all v0.25.4 Supabase booking, notification, timezone, and Owner dashboard fixes.
