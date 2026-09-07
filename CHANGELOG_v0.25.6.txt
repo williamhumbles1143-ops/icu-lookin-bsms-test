@@ -1,0 +1,7 @@
+ICU Lookin BSMS v0.25.6
+
+- Reviews now display reviewer privacy format: first name + last initial (example: Steve S.).
+- Existing reviews derive the reviewer name from the verified completed appointment, so older reviews display correctly without re-submission.
+- New review submissions also retain reviewer first/last name in the local review object.
+- Fixed iPhone/Safari appointment status selector collapsing during Supabase Realtime refreshes.
+- Supabase changes continue hydrating in the background, but the active form/select is no longer re-rendered while the user is interacting with it.

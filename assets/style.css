@@ -483,3 +483,5 @@ body[data-app-mode="owner"] #barberNav .barber-signout-button{display:none!impor
 /* Tony is authenticated through the Owner entry, never the regular Barber Launcher. */
 body[data-app-mode="owner"][data-owner-workspace="tony"] #barberNav .barber-signout-button,
 body[data-app-mode="owner"][data-owner-workspace="tony"] #barberNav.mobile-more-open .barber-signout-button{display:none!important}
+
+.review-heading{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}.reviewer-name{font-weight:800;color:var(--muted);margin:.15rem 0 .45rem}.review-heading .reviewer-name{margin:0;font-size:.95rem}
