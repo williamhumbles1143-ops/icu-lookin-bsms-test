@@ -1,0 +1,26 @@
+name: ICU regression baseline
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch current application sources
+        run: |
+          for role in client barbers owner; do
+            git clone --depth 1 "https://github.com/williamhumbles1143-ops/icu-lookin-bsms-$role.git" "sources/$role"
+            echo "$role $(git -C "sources/$role" rev-parse HEAD)"
+          done
+      - run: npm install --ignore-scripts
+      - run: npx playwright install --with-deps chromium webkit
+      - run: npm test
+      - if: always()
+        run: npm run test:browser
