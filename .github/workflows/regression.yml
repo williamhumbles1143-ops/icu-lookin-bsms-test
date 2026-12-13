@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   regression:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -20,7 +20,9 @@ jobs:
             echo "$role $(git -C "sources/$role" rev-parse HEAD)"
           done
       - run: npm install --ignore-scripts
-      - run: npx playwright install --with-deps chromium webkit
       - run: npm test
-      - if: always()
+      - if: ${{ !cancelled() }}
+        id: browsers
+        run: npx playwright install --with-deps chromium webkit
+      - if: ${{ !cancelled() && steps.browsers.outcome == 'success' }}
         run: npm run test:browser
