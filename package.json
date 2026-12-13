@@ -1,0 +1,11 @@
+{
+  "name": "icu-lookin-regression",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/booking.test.cjs",
+    "test:browser": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.56.1"
+  }
+}
